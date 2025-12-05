@@ -3,6 +3,7 @@
 import { useState, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import ImageUpload from './ImageUpload';
+import SocialPlatformSelect from './SocialPlatformSelect';
 
 interface Social {
     platform: string;
@@ -19,30 +20,6 @@ interface FriendFormProps {
     };
     isEdit?: boolean;
 }
-
-const POPULAR_PLATFORMS = [
-    'Twitter',
-    'Instagram',
-    'Facebook',
-    'LinkedIn',
-    'GitHub',
-    'YouTube',
-    'TikTok',
-    'Spotify',
-    'Discord',
-    'Twitch',
-    'Reddit',
-    'WhatsApp',
-    'Telegram',
-    'Snapchat',
-    'Pinterest',
-    'Medium',
-    'Behance',
-    'Dribbble',
-    'SoundCloud',
-    'Apple Music',
-    'Custom'
-];
 
 export default function FriendForm({ initialData, isEdit = false }: FriendFormProps) {
     const router = useRouter();
@@ -131,7 +108,7 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="glass-input"
+                        className="glass-input w-full"
                         required
                         placeholder="John Doe"
                     />
@@ -142,7 +119,7 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
                     <textarea
                         value={bio}
                         onChange={(e) => setBio(e.target.value)}
-                        className="glass-input h-24 resize-none"
+                        className="glass-input h-24 resize-none w-full"
                         placeholder="Tell us about them..."
                     />
                 </div>
@@ -151,30 +128,27 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
                     <label className="block text-sm text-gray-400 mb-2">Social Links & Contacts</label>
                     <div className="space-y-3">
                         {socials.map((social, index) => (
-                            <div key={index} className="flex gap-2">
-                                <select
+                            <div key={index} className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center w-full bg-white/5 p-2 rounded-xl">
+                                <SocialPlatformSelect
                                     value={social.platform}
-                                    onChange={(e) => handleSocialChange(index, 'platform', e.target.value)}
-                                    className="glass-input w-1/3"
-                                >
-                                    <option value="">Select Platform</option>
-                                    {POPULAR_PLATFORMS.map((platform) => (
-                                        <option key={platform} value={platform}>
-                                            {platform}
-                                        </option>
-                                    ))}
-                                </select>
+                                    onChange={(value) => handleSocialChange(index, 'platform', value)}
+                                />
                                 <input
                                     type="url"
                                     value={social.url}
                                     onChange={(e) => handleSocialChange(index, 'url', e.target.value)}
-                                    className="glass-input flex-1"
-                                    placeholder="https://..."
+                                    className="glass-input flex-1 min-w-0 text-sm py-2"
+                                    placeholder="URL"
+                                    style={{
+                                        border: '2px solid rgb(99, 102, 241)',
+                                        background: 'rgba(15, 22, 41, 0.9)',
+                                        color: 'white'
+                                    }}
                                 />
                                 <button
                                     type="button"
                                     onClick={() => handleRemoveSocial(index)}
-                                    className="p-2 text-red-400 hover:text-red-300 transition-colors"
+                                    className="p-2 text-red-400 hover:text-red-300 transition-colors flex-shrink-0 self-end sm:self-center"
                                 >
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

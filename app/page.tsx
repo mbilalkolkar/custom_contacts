@@ -14,7 +14,7 @@ export default async function Home() {
   return (
     <Layout>
       <div className="mb-10">
-        <h1 className="text-5xl font-bold mb-3">My Circle</h1>
+        <h1 className="text-5xl font-bold mb-3">My Circles</h1>
         <p className="text-gray-400 text-lg">Manage your friends and connections in one beautiful place.</p>
       </div>
 

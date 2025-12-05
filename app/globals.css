@@ -107,12 +107,11 @@ a:hover {
 }
 
 .glass-input {
-  background: rgba(15, 22, 41, 0.6);
-  border: 1.5px solid var(--glass-border);
+  background: rgba(15, 22, 41, 0.8);
+  border: 2px solid rgba(99, 102, 241, 0.3);
   color: white;
   padding: 14px 16px;
   border-radius: 12px;
-  width: 100%;
   outline: none;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   font-size: 15px;
@@ -120,12 +119,12 @@ a:hover {
 }
 
 .glass-input::placeholder {
-  color: rgba(226, 232, 240, 0.4);
+  color: rgba(226, 232, 240, 0.5);
 }
 
 .glass-input:focus {
   border-color: var(--primary);
-  background: rgba(15, 22, 41, 0.8);
+  background: rgba(15, 22, 41, 0.9);
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
 
