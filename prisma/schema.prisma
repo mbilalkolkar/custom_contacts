@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Friend {
+  id        Int          @id @default(autoincrement())
+  name      String
+  bio       String?
+  imagePath String?
+  createdAt DateTime     @default(now())
+  socials   SocialLink[]
+  media     Media[]
+}
+
+model SocialLink {
+  id       Int    @id @default(autoincrement())
+  platform String
+  url      String
+  friendId Int
+  friend   Friend @relation(fields: [friendId], references: [id], onDelete: Cascade)
+}
+
+model Media {
+  id        Int      @id @default(autoincrement())
+  type      String   // 'image' or 'video'
+  path      String
+  friendId  Int
+  createdAt DateTime @default(now())
+  friend    Friend   @relation(fields: [friendId], references: [id], onDelete: Cascade)
+}
