@@ -4,6 +4,7 @@ import { useState, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import ImageUpload from './ImageUpload';
 import SocialPlatformSelect from './SocialPlatformSelect';
+import CustomDatePicker from './CustomDatePicker';
 
 interface Social {
     platform: string;
@@ -15,7 +16,13 @@ interface FriendFormProps {
         id?: number;
         name: string;
         bio: string | null;
+        email: string | null;
+        phone: string | null;
+        address: string | null;
+        notes: string | null;
         imagePath: string | null;
+        birthday: Date | string | null;
+        createdAt: Date | string;
         socials: Social[];
     };
     isEdit?: boolean;
@@ -25,22 +32,32 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
     const router = useRouter();
     const [name, setName] = useState(initialData?.name || '');
     const [bio, setBio] = useState(initialData?.bio || '');
+    const [email, setEmail] = useState(initialData?.email || '');
+    const [phone, setPhone] = useState(initialData?.phone || '');
+    const [address, setAddress] = useState(initialData?.address || '');
+    const [notes, setNotes] = useState(initialData?.notes || '');
+    const [birthday, setBirthday] = useState<Date | null>(initialData?.birthday ? new Date(initialData.birthday) : null);
+    const [createdAt, setCreatedAt] = useState<Date | null>(initialData?.createdAt ? new Date(initialData.createdAt) : new Date());
+    const [image, setImage] = useState<File | null>(null);
     const [socials, setSocials] = useState<Social[]>(initialData?.socials || []);
-    const [imageFile, setImageFile] = useState<File | null>(null);
     const [loading, setLoading] = useState(false);
+
+    const handleImageSelected = (file: File) => {
+        setImage(file);
+    };
 
     const handleAddSocial = () => {
         setSocials([...socials, { platform: '', url: '' }]);
+    };
+
+    const handleRemoveSocial = (index: number) => {
+        setSocials(socials.filter((_, i) => i !== index));
     };
 
     const handleSocialChange = (index: number, field: keyof Social, value: string) => {
         const newSocials = [...socials];
         newSocials[index][field] = value;
         setSocials(newSocials);
-    };
-
-    const handleRemoveSocial = (index: number) => {
-        setSocials(socials.filter((_, i) => i !== index));
     };
 
     const handleSubmit = async (e: FormEvent) => {
@@ -50,27 +67,31 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
         try {
             let imagePath = initialData?.imagePath || null;
 
-            if (imageFile) {
+            if (image) {
                 const formData = new FormData();
-                formData.append('file', imageFile);
+                formData.append('file', image);
                 const uploadRes = await fetch('/api/upload', {
                     method: 'POST',
                     body: formData,
                 });
-                if (uploadRes.ok) {
-                    const data = await uploadRes.json();
-                    imagePath = data.path;
-                }
+                const data = await uploadRes.json();
+                imagePath = data.path;
             }
 
             const friendData = {
                 name,
                 bio,
+                email,
+                phone,
+                address,
+                notes,
+                birthday: birthday || null,
+                createdAt,
                 imagePath,
                 socials: socials.filter(s => s.platform && s.url),
             };
 
-            const url = isEdit && initialData?.id ? `/api/friends/${initialData.id}` : '/api/friends';
+            const url = isEdit ? `/api/friends/${initialData?.id}` : '/api/friends';
             const method = isEdit ? 'PUT' : 'POST';
 
             const res = await fetch(url, {
@@ -84,7 +105,7 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
                 router.refresh();
             }
         } catch (error) {
-            console.error('Failed to save friend', error);
+            console.error('Error saving friend:', error);
         } finally {
             setLoading(false);
         }
@@ -92,40 +113,102 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
 
     return (
         <form onSubmit={handleSubmit} className="glass-panel p-8 max-w-2xl mx-auto">
-            <h2 className="text-2xl font-bold mb-6 text-center">{isEdit ? 'Edit Friend' : 'Add New Friend'}</h2>
+            <h2 className="text-3xl font-bold mb-8 text-center text-white">
+                {isEdit ? 'Edit Friend' : 'Add New Friend'}
+            </h2>
 
-            <div className="mb-8 flex justify-center">
-                <ImageUpload
-                    onImageSelected={setImageFile}
-                    currentImage={initialData?.imagePath}
-                />
-            </div>
+            <div className="space-y-6">
+                <div className="flex justify-center mb-6">
+                    <ImageUpload onImageSelected={handleImageSelected} currentImage={initialData?.imagePath} />
+                </div>
 
-            <div className="space-y-4">
                 <div>
-                    <label className="block text-sm text-gray-400 mb-1">Name</label>
+                    <label className="block text-gray-300 mb-2 text-sm font-medium">Name</label>
                     <input
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         className="glass-input w-full"
+                        placeholder="e.g. Sarah Connor"
                         required
-                        placeholder="John Doe"
                     />
                 </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label className="block text-gray-300 mb-2 text-sm font-medium">Email</label>
+                        <input
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="glass-input w-full"
+                            placeholder="sarah@example.com"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-gray-300 mb-2 text-sm font-medium">Phone</label>
+                        <input
+                            type="tel"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            className="glass-input w-full"
+                            placeholder="+1 (555) 000-0000"
+                        />
+                    </div>
+                </div>
+
                 <div>
-                    <label className="block text-sm text-gray-400 mb-1">Bio</label>
+                    <label className="block text-gray-300 mb-2 text-sm font-medium">Address</label>
+                    <input
+                        type="text"
+                        value={address}
+                        onChange={(e) => setAddress(e.target.value)}
+                        className="glass-input w-full"
+                        placeholder="123 Skynet Blvd, Los Angeles, CA"
+                    />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label className="block text-gray-300 mb-2 text-sm font-medium">Birthday</label>
+                        <CustomDatePicker
+                            selected={birthday}
+                            onChange={(date) => setBirthday(date)}
+                            placeholderText="Select birthday"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-gray-300 mb-2 text-sm font-medium">Friend Since</label>
+                        <CustomDatePicker
+                            selected={createdAt}
+                            onChange={(date) => setCreatedAt(date)}
+                            placeholderText="Select date"
+                        />
+                    </div>
+                </div>
+
+                <div>
+                    <label className="block text-gray-300 mb-2 text-sm font-medium">Bio</label>
                     <textarea
                         value={bio}
                         onChange={(e) => setBio(e.target.value)}
-                        className="glass-input h-24 resize-none w-full"
-                        placeholder="Tell us about them..."
+                        className="glass-input w-full h-24 resize-none"
+                        placeholder="Tell us a bit about them..."
                     />
                 </div>
 
                 <div>
-                    <label className="block text-sm text-gray-400 mb-2">Social Links & Contacts</label>
+                    <label className="block text-gray-300 mb-2 text-sm font-medium">Special Notes</label>
+                    <textarea
+                        value={notes}
+                        onChange={(e) => setNotes(e.target.value)}
+                        className="glass-input w-full h-24 resize-none"
+                        placeholder="Birthday, favorite food, how you met..."
+                    />
+                </div>
+
+                <div>
+                    <label className="block text-gray-300 mb-2 text-sm font-medium">Social Links</label>
                     <div className="space-y-3">
                         {socials.map((social, index) => (
                             <div key={index} className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center w-full bg-white/5 p-2 rounded-xl">

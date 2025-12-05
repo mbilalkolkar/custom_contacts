@@ -15,6 +15,11 @@ model Friend {
   name      String
   bio       String?
   imagePath String?
+  email     String?
+  phone     String?
+  address   String?
+  notes     String?
+  birthday  DateTime?
   createdAt DateTime     @default(now())
   socials   SocialLink[]
   media     Media[]
