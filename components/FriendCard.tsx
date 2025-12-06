@@ -14,6 +14,7 @@ interface Friend {
     bio: string | null;
     imagePath: string | null;
     socials: Social[];
+    tags?: { id: number; name: string; color: string }[];
 }
 
 import {
@@ -61,11 +62,25 @@ export default function FriendCard({ friend }: { friend: Friend }) {
             <h3 className="text-xl font-bold mb-2 text-white z-10 pointer-events-none">{friend.name}</h3>
 
             {/* Bio */}
-            <div className="mb-6 flex-grow z-10 w-full">
+            <div className="mb-4 flex-grow z-10 w-full">
                 <p className="text-sm text-gray-400 line-clamp-3 leading-relaxed px-2">
                     {friend.bio || 'No bio available.'}
                 </p>
             </div>
+
+            {/* Tags */}
+            {friend.tags && friend.tags.length > 0 && (
+                <div className="mb-4 flex flex-wrap justify-center gap-2 z-10 w-full px-2">
+                    {friend.tags.map((tag) => (
+                        <span
+                            key={tag.id}
+                            className={`px-2 py-0.5 rounded-full text-xs font-medium text-white ${tag.color} bg-opacity-80`}
+                        >
+                            {tag.name}
+                        </span>
+                    ))}
+                </div>
+            )}
 
             {/* Social Links */}
             <div className="mt-auto pt-4 border-t border-white/5 w-full flex justify-center items-center gap-3 z-10">

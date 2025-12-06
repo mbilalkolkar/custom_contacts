@@ -23,6 +23,14 @@ model Friend {
   createdAt DateTime     @default(now())
   socials   SocialLink[]
   media     Media[]
+  tags      Tag[]
+}
+
+model Tag {
+  id      Int      @id @default(autoincrement())
+  name    String   @unique
+  color   String   // Hex code or Tailwind class
+  friends Friend[]
 }
 
 model SocialLink {

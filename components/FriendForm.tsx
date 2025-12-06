@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import ImageUpload from './ImageUpload';
 import SocialPlatformSelect from './SocialPlatformSelect';
 import CustomDatePicker from './CustomDatePicker';
+import TagSelector from './TagSelector';
 
 interface Social {
     platform: string;
@@ -24,6 +25,7 @@ interface FriendFormProps {
         birthday: Date | string | null;
         createdAt: Date | string;
         socials: Social[];
+        tags?: { id: number }[];
     };
     isEdit?: boolean;
 }
@@ -40,6 +42,7 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
     const [createdAt, setCreatedAt] = useState<Date | null>(initialData?.createdAt ? new Date(initialData.createdAt) : new Date());
     const [image, setImage] = useState<File | null>(null);
     const [socials, setSocials] = useState<Social[]>(initialData?.socials || []);
+    const [selectedTagIds, setSelectedTagIds] = useState<number[]>(initialData?.tags?.map(t => t.id) || []);
     const [loading, setLoading] = useState(false);
 
     const handleImageSelected = (file: File) => {
@@ -89,6 +92,7 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
                 createdAt,
                 imagePath,
                 socials: socials.filter(s => s.platform && s.url),
+                tags: selectedTagIds,
             };
 
             const url = isEdit ? `/api/friends/${initialData?.id}` : '/api/friends';
@@ -204,6 +208,14 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
                         onChange={(e) => setNotes(e.target.value)}
                         className="glass-input w-full h-24 resize-none"
                         placeholder="Birthday, favorite food, how you met..."
+                    />
+                </div>
+
+                <div>
+                    <label className="block text-gray-300 mb-2 text-sm font-medium">Tags</label>
+                    <TagSelector
+                        selectedTagIds={selectedTagIds}
+                        onChange={setSelectedTagIds}
                     />
                 </div>
 

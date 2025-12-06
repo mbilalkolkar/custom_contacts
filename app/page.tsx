@@ -7,13 +7,16 @@ export const dynamic = 'force-dynamic';
 
 export default async function Home() {
   const friends = await prisma.friend.findMany({
-    include: { socials: true },
+    include: {
+      socials: true,
+      tags: true,
+    },
     orderBy: { createdAt: 'desc' },
   });
 
   return (
     <Layout>
-      <div className="mb-10">
+      <div className="mb-12">
         <h1 className="text-5xl font-bold mb-3">My Circles</h1>
         <p className="text-gray-400 text-lg">Manage your friends and connections in one beautiful place.</p>
       </div>
@@ -29,7 +32,7 @@ export default async function Home() {
           <p className="text-gray-400 mb-6">Start building your network by adding your first friend!</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {friends.map((friend) => (
             <FriendCard key={friend.id} friend={friend} />
           ))}

@@ -15,6 +15,7 @@ export default async function FriendDetailPage({ params }: { params: Promise<{ i
         where: { id: parseInt(id) },
         include: {
             socials: true,
+            tags: true,
             media: {
                 orderBy: { createdAt: 'desc' }
             }
@@ -34,7 +35,7 @@ export default async function FriendDetailPage({ params }: { params: Promise<{ i
         <Layout>
             <div className="max-w-6xl mx-auto">
                 {/* Navigation Header */}
-                <div className="flex items-center justify-between mb-8">
+                <div className="flex items-center justify-between mb-10">
                     <Link href="/" className="text-gray-400 hover:text-white flex items-center gap-2 transition-colors">
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -47,7 +48,7 @@ export default async function FriendDetailPage({ params }: { params: Promise<{ i
                 </div>
 
                 {/* Hero Profile Section */}
-                <div className="glass-panel p-0 overflow-hidden mb-8 relative">
+                <div className="glass-panel p-0 overflow-hidden mb-12 relative">
                     {/* Blurred Background Glow */}
                     <div className="absolute top-0 left-0 right-0 h-48 bg-gradient-to-r from-indigo-600/20 via-purple-600/20 to-pink-600/20 blur-3xl" />
 
@@ -93,9 +94,23 @@ export default async function FriendDetailPage({ params }: { params: Promise<{ i
                                     </div>
                                 </div>
 
-                                <p className="text-gray-300 text-lg mb-8 leading-relaxed max-w-3xl">
+                                <p className="text-gray-300 text-lg mb-4 leading-relaxed max-w-3xl">
                                     {friend.bio || 'No bio available'}
                                 </p>
+
+                                {/* Tags */}
+                                {friend.tags && friend.tags.length > 0 && (
+                                    <div className="flex flex-wrap gap-2 mb-8">
+                                        {friend.tags.map((tag) => (
+                                            <span
+                                                key={tag.id}
+                                                className={`px-3 py-1 rounded-full text-sm font-medium text-white ${tag.color}`}
+                                            >
+                                                {tag.name}
+                                            </span>
+                                        ))}
+                                    </div>
+                                )}
 
                                 {/* Contact Details Grid */}
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
@@ -170,7 +185,7 @@ export default async function FriendDetailPage({ params }: { params: Promise<{ i
                 </div>
 
                 {/* Content Grid: Notes & Media */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
 
                     {/* Special Notes (1/3 width) */}
                     <div className="lg:col-span-1">

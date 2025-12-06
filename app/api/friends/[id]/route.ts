@@ -29,8 +29,7 @@ export async function PUT(
     try {
         const { id } = await params;
         const body = await request.json();
-        console.log('PUT /api/friends/[id] body:', body);
-        const { name, bio, imagePath, socials, email, phone, address, notes, birthday, createdAt } = body;
+        const { name, bio, imagePath, socials, email, phone, address, notes, birthday, createdAt, tags } = body;
 
         // Transaction to update friend and replace socials
         const updatedFriend = await prisma.$transaction(async (tx) => {
@@ -45,7 +44,10 @@ export async function PUT(
                     address,
                     notes,
                     birthday: birthday ? new Date(birthday) : null,
-                    createdAt: createdAt ? new Date(createdAt) : undefined
+                    createdAt: createdAt ? new Date(createdAt) : undefined,
+                    tags: {
+                        set: tags?.map((id: number) => ({ id })) || [],
+                    },
                 },
             });
 

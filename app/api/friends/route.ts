@@ -16,7 +16,7 @@ export async function GET() {
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        const { name, bio, imagePath, socials, email, phone, address, notes, birthday, createdAt } = body;
+        const { name, bio, imagePath, socials, email, phone, address, notes, birthday, createdAt, tags } = body;
 
         const friend = await prisma.friend.create({
             data: {
@@ -31,6 +31,9 @@ export async function POST(request: Request) {
                 createdAt: createdAt ? new Date(createdAt) : undefined,
                 socials: {
                     create: socials, // Expecting array of { platform, url }
+                },
+                tags: {
+                    connect: tags?.map((id: number) => ({ id })) || [],
                 },
             },
             include: { socials: true },
