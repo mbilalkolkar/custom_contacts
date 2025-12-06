@@ -51,9 +51,9 @@ export default function NotesEditor({ friendId, initialNotes }: NotesEditorProps
     };
 
     return (
-        <div className="glass-panel p-6 h-full flex flex-col">
-            <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+        <div className="glass-panel p-8 h-full flex flex-col">
+            <div className="flex items-center justify-between mb-6">
+                <h2 className="text-xl font-bold text-white flex items-center gap-3">
                     <svg
                         onClick={() => !isEditing && setIsEditing(true)}
                         className={`w-5 h-5 text-yellow-400 ${!isEditing ? 'cursor-pointer hover:text-yellow-300 hover:scale-110 transition-all' : ''}`}
@@ -69,26 +69,26 @@ export default function NotesEditor({ friendId, initialNotes }: NotesEditorProps
             </div>
 
             {isEditing ? (
-                <div className="flex-1 flex flex-col gap-3">
+                <div className="flex-1 flex flex-col gap-4">
                     <textarea
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
-                        className="glass-input w-full flex-1 min-h-[150px] resize-none p-3 text-sm leading-relaxed"
+                        className="glass-input w-full flex-1 min-h-[150px] resize-none p-4 text-sm leading-relaxed"
                         placeholder="Add some notes..."
                         autoFocus
                     />
-                    <div className="flex justify-end gap-2">
+                    <div className="flex justify-end gap-3">
                         <button
                             onClick={handleCancel}
                             disabled={isSaving}
-                            className="px-3 py-1.5 text-sm text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                            className="px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
                         >
                             Cancel
                         </button>
                         <button
                             onClick={handleSave}
                             disabled={isSaving}
-                            className="glass-button px-4 py-1.5 text-sm flex items-center gap-2"
+                            className="glass-button px-5 py-2 text-sm flex items-center gap-2"
                         >
                             {isSaving ? (
                                 <>
@@ -105,7 +105,7 @@ export default function NotesEditor({ friendId, initialNotes }: NotesEditorProps
                     </div>
                 </div>
             ) : (
-                <div className="bg-white/5 rounded-xl p-4 flex-1 min-h-[100px] text-gray-300 leading-relaxed whitespace-pre-wrap border border-white/5">
+                <div className="bg-white/5 rounded-xl p-5 flex-1 min-h-[100px] text-gray-300 leading-relaxed whitespace-pre-wrap border border-white/5">
                     {notes || <span className="text-gray-500 italic">No notes added yet. Click the icon above to add some.</span>}
                 </div>
             )}

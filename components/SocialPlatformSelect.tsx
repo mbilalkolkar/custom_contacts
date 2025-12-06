@@ -60,22 +60,22 @@ export default function SocialPlatformSelect({ value, onChange }: SocialPlatform
             </button>
 
             {isOpen && (
-                <div className="absolute z-50 mt-1 w-full sm:w-56 bg-[#1a2333] border border-white/10 rounded-xl shadow-xl max-h-60 overflow-y-auto custom-scrollbar">
-                    <div className="p-1 space-y-0.5">
+                <div className="absolute z-50 bottom-full mb-2 w-full sm:w-64 bg-[#1a2333] border border-white/10 rounded-xl shadow-2xl max-h-72 overflow-y-auto custom-scrollbar">
+                    <div className="p-2 space-y-1">
                         {POPULAR_PLATFORMS.map((platform) => (
                             <button
                                 key={platform}
                                 type="button"
                                 onClick={() => handleSelect(platform)}
-                                className={`w-full flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-colors ${value === platform
-                                        ? 'bg-indigo-500/20 text-indigo-300'
-                                        : 'text-gray-300 hover:bg-white/5 hover:text-white'
+                                className={`w-full flex items-center gap-4 px-4 py-3 text-sm rounded-lg transition-colors ${value === platform
+                                    ? 'bg-indigo-500/20 text-indigo-300'
+                                    : 'text-gray-300 hover:bg-white/5 hover:text-white'
                                     }`}
                             >
-                                <div className="w-5 h-5 flex-shrink-0 flex items-center justify-center">
+                                <div className="w-6 h-6 flex-shrink-0 flex items-center justify-center">
                                     {getSocialIcon(platform)}
                                 </div>
-                                <span>{platform}</span>
+                                <span className="font-medium">{platform}</span>
                             </button>
                         ))}
                     </div>

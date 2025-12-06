@@ -116,13 +116,13 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
     };
 
     return (
-        <form onSubmit={handleSubmit} className="glass-panel p-8 max-w-2xl mx-auto">
-            <h2 className="text-3xl font-bold mb-8 text-center text-white">
+        <form onSubmit={handleSubmit} className="glass-panel p-10 max-w-2xl mx-auto">
+            <h2 className="text-3xl font-bold mb-10 text-center text-white">
                 {isEdit ? 'Edit Friend' : 'Add New Friend'}
             </h2>
 
-            <div className="space-y-6">
-                <div className="flex justify-center mb-6">
+            <div className="space-y-8">
+                <div className="flex justify-center mb-8">
                     <ImageUpload onImageSelected={handleImageSelected} currentImage={initialData?.imagePath} />
                 </div>
 
@@ -138,7 +138,7 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
                     />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
                         <label className="block text-gray-300 mb-2 text-sm font-medium">Email</label>
                         <input
@@ -172,7 +172,7 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
                     />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
                         <label className="block text-gray-300 mb-2 text-sm font-medium">Birthday</label>
                         <CustomDatePicker
@@ -196,7 +196,7 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
                     <textarea
                         value={bio}
                         onChange={(e) => setBio(e.target.value)}
-                        className="glass-input w-full h-24 resize-none"
+                        className="glass-input w-full h-28 resize-none"
                         placeholder="Tell us a bit about them..."
                     />
                 </div>
@@ -206,13 +206,13 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
                     <textarea
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
-                        className="glass-input w-full h-24 resize-none"
+                        className="glass-input w-full h-28 resize-none"
                         placeholder="Birthday, favorite food, how you met..."
                     />
                 </div>
 
                 <div>
-                    <label className="block text-gray-300 mb-2 text-sm font-medium">Tags</label>
+                    <label className="block text-gray-300 mb-3 text-sm font-medium">Tags</label>
                     <TagSelector
                         selectedTagIds={selectedTagIds}
                         onChange={setSelectedTagIds}
@@ -220,10 +220,10 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
                 </div>
 
                 <div>
-                    <label className="block text-gray-300 mb-2 text-sm font-medium">Social Links</label>
-                    <div className="space-y-3">
+                    <label className="block text-gray-300 mb-3 text-sm font-medium">Social Links</label>
+                    <div className="space-y-4">
                         {socials.map((social, index) => (
-                            <div key={index} className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center w-full bg-white/5 p-2 rounded-xl">
+                            <div key={index} className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center w-full bg-white/5 p-4 rounded-xl">
                                 <SocialPlatformSelect
                                     value={social.platform}
                                     onChange={(value) => handleSocialChange(index, 'platform', value)}
@@ -232,7 +232,7 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
                                     type="url"
                                     value={social.url}
                                     onChange={(e) => handleSocialChange(index, 'url', e.target.value)}
-                                    className="glass-input flex-1 min-w-0 text-sm py-2"
+                                    className="glass-input flex-1 min-w-0 text-sm py-2.5"
                                     placeholder="URL"
                                     style={{
                                         border: '2px solid rgb(99, 102, 241)',
@@ -243,7 +243,7 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
                                 <button
                                     type="button"
                                     onClick={() => handleRemoveSocial(index)}
-                                    className="p-2 text-red-400 hover:text-red-300 transition-colors flex-shrink-0 self-end sm:self-center"
+                                    className="p-2.5 text-red-400 hover:text-red-300 transition-colors flex-shrink-0 self-end sm:self-center"
                                 >
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -255,7 +255,7 @@ export default function FriendForm({ initialData, isEdit = false }: FriendFormPr
                     <button
                         type="button"
                         onClick={handleAddSocial}
-                        className="my-6 glass-button inline-flex items-center gap-2 text-sm py-2 px-4"
+                        className="mt-6 glass-button inline-flex items-center gap-2 text-sm py-2.5 px-5"
                     >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />

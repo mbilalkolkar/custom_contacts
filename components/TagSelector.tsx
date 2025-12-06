@@ -49,7 +49,7 @@ export default function TagSelector({ selectedTagIds, onChange }: TagSelectorPro
     }
 
     return (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-3">
             {tags.map((tag) => {
                 const isSelected = selectedTagIds.includes(tag.id);
                 return (
@@ -57,9 +57,9 @@ export default function TagSelector({ selectedTagIds, onChange }: TagSelectorPro
                         key={tag.id}
                         type="button"
                         onClick={() => toggleTag(tag.id)}
-                        className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all border ${isSelected
-                                ? `${tag.color} text-white border-transparent`
-                                : 'bg-transparent text-gray-400 border-white/10 hover:border-white/30'
+                        className={`px-4 py-2 rounded-full text-sm font-medium transition-all border ${isSelected
+                            ? `${tag.color} text-white border-transparent`
+                            : 'bg-transparent text-gray-400 border-white/10 hover:border-white/30'
                             }`}
                     >
                         {tag.name}
